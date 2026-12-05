@@ -78,14 +78,19 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-    font-size: 4rem;
-    margin-bottom: 20px;
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;  
 }
 
 .subtitle {
-    font-size: 1.5rem;
-    color: var(--color-text-muted);
-    margin-bottom: 40px;
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  margin-bottom: 40px;
 }
 
 /* Links */
@@ -139,6 +144,17 @@ button {
   padding: 24px;
   box-shadow: var(--shadow-sm);
 }
+
+.card-login {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  width: 600px;
+  margin: 0 auto;
+}
+
 .directions {
     display: flex;
     justify-content: center;
@@ -159,6 +175,36 @@ input, textarea, select {
 input:focus, textarea:focus, select:focus {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 15px;
+}
+
+.form-row label {
+  font-weight: 500;
+  text-align: left;
+}
+
+.form-row input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.form-row button {
+  width: 400px;
 }
 
 /* Selection */

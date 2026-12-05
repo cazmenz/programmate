@@ -10,7 +10,7 @@ function Login() {
         e.preventDefault()
         setMessage('')
 
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
             email,
             password
         })
@@ -18,15 +18,17 @@ function Login() {
         if (error) {
             setMessage(error.message)
         } else {
+            console.log('Logged in:', data.user)
+            console.log('Session token:', data.session.access_token)
             window.location.href = '/dashboard'
         }
     }
 
     return (
-        <div>
-            <h1>Welcome back</h1>
+        <div className='card-login'>
+            <h2>LOGIN</h2>
 
-            <form onSubmit={handleLogin}>
+            <form className='login-container' onSubmit={handleLogin}>
                 <input
                 type="email"
                 placeholder="Email"
@@ -43,7 +45,7 @@ function Login() {
                 required
                 />
 
-                <button type="submit">Log in</button>
+                <button className='btn-primary' type="submit">Log in</button>
             </form>
 
             {message && <p>{message}</p>}

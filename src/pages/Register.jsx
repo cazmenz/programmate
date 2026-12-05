@@ -85,11 +85,11 @@ function Register() {
     }
 
     return (
-        <div>
-            <h1>Create your account</h1>
+        <div className='card-login'>
+            <h2>CREATE ACCOUNT</h2>
 
-            <form onSubmit={handleRegister}>
-                <div>
+            <form className='login-container' onSubmit={handleRegister}>
+                <div className='form-row'>
                     <label>Username</label>
                     <input
                         type="text"
@@ -100,7 +100,7 @@ function Register() {
                     />
                 </div>
 
-                <div>
+                <div className='form-row'>
                     <label>Email</label>
                     <input
                         type="email"
@@ -111,7 +111,7 @@ function Register() {
                     />
                 </div>
 
-                <div>
+                <div className='form-row'>
                     <label>Age</label>
                     <input
                         type="number"
@@ -123,7 +123,7 @@ function Register() {
                     />
                 </div>
 
-                <div>
+                <div className='form-row'>
                     <label>Password</label>
                     <input
                         type="password"
@@ -135,7 +135,7 @@ function Register() {
                     />
                 </div>
 
-                <button type="submit" disabled={loading}>
+                <button className='btn-primary' type="submit" disabled={loading}>
                     {loading ? 'Creating account...' : 'Register'}
                 </button>
             </form>
